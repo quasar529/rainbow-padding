@@ -45,6 +45,8 @@ However, curation with tokenization is time-consuming.
 You can directly download our preprocessed datasets from Google Drive:
 
 ```bash
+# Same data with tokenization per model type.
+
 # Dream SFT data
 gdown --folder 1-oei1KRTFADMRljPqX5rPuTGcJ7fpHdI
 
