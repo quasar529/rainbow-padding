@@ -1,0 +1,10 @@
+#Python cache
+__pycache__/
+*.pyc
+
+#Folders
+tokenized_sft_dataset_dream_500000/
+tokenized_sft_dataset_llada_500000/
+
+#Others
+*.pt
