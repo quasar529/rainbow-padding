@@ -3,7 +3,6 @@
 Official PyTorch implementation of **Rainbow Padding**,  a simple yet powerful strategy that resolves `<eos>` overflow in diffusion language models (dLLMs).  
 
 Visit our [Project page](https://ai-isl.github.io/rainbow-padding.html) and [arxiv](https://arxiv.org/abs/2510.03680) for paper if you are interested!
-
 This repository provides a **step-by-step pipeline** for SFT LoRA training, evaluation using Rainbow Padding.
 
 If you have any questions, please contact the authors.
@@ -12,82 +11,16 @@ If you have any questions, please contact the authors.
 
 ## Demo
 
-<!-- Video Demo Section -->
-<section class="section" style="padding: 3rem 0;">
-  <div style="width: 100%; max-width: 2000px; margin: 0 auto; padding: 0;">
-    <div class="columns is-vcentered" style="max-width: 100%; margin: 0; padding: 0 2rem; align-items: stretch;">
-      <div class="column is-half">
-        <div class="video-container has-text-centered" style="height: 100%; display: flex; flex-direction: column;">
-          <p class="has-text-grey is-size-4 mb-3 rainbow-text" style="font-weight: 600;">Rainbow Padding</p>
-          <img src="./images/rainbow_ex_16.gif" alt="Rainbow Padding Demo"
-            style="width: 100%; max-width: 900px; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-          <div class="result-box"
-            style="width: 100%; max-width: 900px; margin: 1rem auto 0; padding: 1rem; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-radius: 8px; border: 2px solid #f39c12; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto;">
-            <div style="text-align: left; line-height: 1.6; font-size: 0.95rem;">
-              <div style="margin-bottom: 1rem;">
-                <strong style="color: #2c3e50;">Prompt:</strong>
-                <span style="color: #7f8c8d;"><span
-                    style="color: #95a5a6; background: rgba(52, 152, 219, 0.1); padding: 2px 6px; border-radius: 3px; font-weight: 400;">[4-shot:
-                    4 example problems with solutions are provided above]</span>
-                  <br>Problem: Mr. Madoff invests 1000
-                  dollars
-                  in a fund
-                  that
-                  compounds annually at a
-                  constant interest rate. After three years, his investment has grown to 1225 dollars. What is the
-                  annual interest rate, as a percentage?
-                  <br>Solution:
-                </span>
-              </div>
-              <div
-                style="background: rgba(255,255,255,0.7); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; border-left: 4px solid #f39c12;color:#000000">
-                <strong>Let $r$ be the annual interest rate, expressed as a decimal. After three years, Mr. Madoff's
-                investment
-                has grown to $1000(1+r)^3=1225$. Dividing both sides by 1000, we get $(1+r)^3=1.225$. Taking the cube
-                root of both sides, we get $1+r=\sqrt[3]{1.225}\approx 1.071$. Subtracting 1 from both sides, we get
-                $r\approx 0.071$. Converting to a percentage, we get $r\approx 7.1\%$. <br>Final Answer: The final
-                answer
-                is $7.1$. I hope it is
-                correct.</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-half">
-        <div class="video-container has-text-centered" style="height: 100%; display: flex; flex-direction: column;">
-          <p class="has-text-grey is-size-4 mb-3" style="font-weight: 600;">LLaDA Instruct</p>
-          <img src="./images/llada_instruct_ex_16.gif" alt="LLaDA Instruct Demo"
-            style="width: 100%; max-width: 900px; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-          <div class="result-box"
-            style="width: 100%; max-width: 900px; margin: 1rem auto 0; padding: 1rem; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 8px; border: 2px solid #dee2e6; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto;">
-            <div style="text-align: left; line-height: 1.6; font-size: 0.95rem;">
-              <div style="margin-bottom: 1rem;">
-                <strong style="color: #2c3e50;">Prompt:</strong>
-                <span
-                  style="color: #7f8c8d; background: rgba(52, 152, 219, 0.1); padding: 2px 6px; border-radius: 3px; font-weight: 400;">[4-shot:
-                  4 example problems with solutions are provided above]</span> <br>Problem: Mr. Madoff invests 1000
-                dollars
-                in a fund
-                that
-                compounds annually at a
-                constant interest rate. After three years, his investment has grown to 1225 dollars. What is the
-                annual interest rate, as a percentage?
-                <br>
-                Solution:
-                </span>
-              </div>
-              <div
-                style="background: rgba(255,255,255,0.7); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; border-left: 4px solid #dee2e6;color:#000000">
-                <strong>To find the annual interest rate, we can use the formula for compound interest.</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <img src="./images/rainbow_ex_16.gif" alt="Rainbow Padding Demo" width="600">
+    </td>
+    <td width="50%" valign="top" align="center">
+      <img src="./images/llada_instruct_ex_16.gif" alt="LLaDA Instruct Demo" width="600">
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -178,8 +111,8 @@ accelerate launch --num_processes=1 eval/eval_llada_instruct.py \
   --log_samples \
   --output_path "/home/quasar529/rainbow-padding/eval/output" \
   --confirm_run_unsafe_code \
-  # If you want to use wandb, set wandb_log=True
-  --model_args model_path='GSAI-ML/LLaDA-8B-Base',steps=1024,gen_length=1024,block_length=1024,lora_path='quasar529/rainbow-padding-llada',device='cuda',wandb_log=True,wandb_project='llada-eval'
+  # If you want to use wandb, set wandb_log, wandb_project, wandb_entity
+  --model_args model_path='GSAI-ML/LLaDA-8B-Base',steps=1024,gen_length=1024,block_length=1024,lora_path='quasar529/rainbow-padding-llada',device='cuda',wandb_log=True,wandb_project='llada-eval',wandb_entity='your-wandb-entity'
 ```
 
 If you want to reproduce all evaluation tasks performed in the paper at once, you can simply run the provided shell script:
