@@ -27,7 +27,7 @@ If you have any questions, please contact the authors.
 
 ### 1️⃣ Create the Conda Environment
 ```bash
-conda env create -f environment.yml
+conda env create -f environment.yaml
 ```
 
 ### 2️⃣ Activate the Environment
