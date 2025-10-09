@@ -11,20 +11,15 @@ If you have any questions, please contact the authors.
 
 ## Demo
 
-<table>
-  <tr>
-    <td align="center">
-      <h3>Rainbow Padding</h3>
-      <img src="./images/rainbow_ex_16.gif" alt="Rainbow Padding Demo" width="600">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <h3>LLaDA Instruct</h3>
-      <img src="./images/llada_instruct_ex_16.gif" alt="LLaDA Instruct Demo" width="600">
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <h3>Rainbow Padding</h3>
+  <img src="./images/rainbow_ex_16.gif" alt="Rainbow Padding Demo" width="600">
+</div>
+
+<div align="center">
+  <h3>LLaDA Instruct</h3>
+  <img src="./images/llada_instruct_ex_16.gif" alt="LLaDA Instruct Demo" width="600">
+</div>
 
 ---
 
