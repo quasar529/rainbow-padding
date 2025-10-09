@@ -59,7 +59,7 @@ dependencies:
       - confection==0.1.5
       - cymem==2.0.11
       - dataproperty==1.1.0
-      - datasets==4.1.1
+      - datasets==3.6.0
       - datasketch==1.6.5
       - dill==0.3.8
       - distro==1.9.0
@@ -101,8 +101,9 @@ dependencies:
       - langdetect==1.0.9
       - language-data==1.3.0
       - latex2sympy2-extended==1.10.2
-      - lm-eval==0.4.8
+      - lm-eval==0.4.9.1
       - lxml==6.0.1
+      - matplotlib==3.10.3
       - marisa-trie==1.3.1
       - markdown-it-py==4.0.0
       - markupsafe==3.0.2
@@ -171,6 +172,7 @@ dependencies:
       - s3transfer==0.13.1
       - sacrebleu==2.5.1
       - safetensors==0.6.2
+      - SciencePlots==2.1.1
       - scikit-learn==1.7.2
       - scipy==1.15.3
       - sentry-sdk==2.37.0
