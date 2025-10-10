@@ -49,21 +49,17 @@ Details are provided in *Appendix C.1* of the paper.
 
 > ⚠️ Note: Specific SFT configurations for both **Dream** and **LLaDA** were not publicly released (to the best of our knowledge).
 
-### 🔹 Option 1: Build the dataset from scratch
-You can generate the tokenized dataset by running training code.  
-However, curation with tokenization is time-consuming.
-
-### 🔹 Option 2: Download pre-tokenized data (recommended)
+### Download pre-tokenized data (recommended)
 You can directly download our preprocessed datasets from Google Drive:
 
 ```bash
 # Same data with tokenization per model type.
 
-# Dream SFT data
-gdown --folder 1-oei1KRTFADMRljPqX5rPuTGcJ7fpHdI
-
 # LLaDA SFT data
 gdown --folder 1U8kVGYiWRsqWCDRsHUjeKTiDPrL0FsMp
+
+# Dream SFT data
+gdown --folder 1-oei1KRTFADMRljPqX5rPuTGcJ7fpHdI
 ```
 
 ---
@@ -85,12 +81,12 @@ We use [🤗 Accelerate](https://github.com/huggingface/accelerate) for **multi-
 
 #### 1️⃣ Initial Training
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 accelerate launch --num_processes=4 main.py     --model_type=llada_base --pad_num=7
+CUDA_VISIBLE_DEVICES=0,1,2,3 accelerate launch --num_processes=4 main.py --model_type=llada_base --pad_num=7
 ```
 
 #### 2️⃣ Continue Training from a Checkpoint
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 accelerate launch --num_processes=4 main.py     --model_type=llada_base  --pad_num=7  --resume_dir model/llada_base/sft_5e-05_lora_epoch3_rank32_pad7
+CUDA_VISIBLE_DEVICES=0,1,2,3 accelerate launch --num_processes=4 main.py --model_type=llada_base  --pad_num=7  --resume_dir model/llada_base/sft_5e-05_lora_epoch3_rank32_pad7
 ```
 
 ---
@@ -101,6 +97,18 @@ We upload our checkpoint to Hugging Face: [quasar529/rainbow-padding-llada](http
 We use widely used library [LM-Eval-Harness](https://github.com/EleutherAI/lm-evaluation-harness), and we modified the evaluation script from LLaDA's [eval script](https://github.com/ML-GSAI/LLaDA/blob/main/eval_llada.py).
 You can find the evaluation script in `eval/eval_llada_instruct.py`.
 
+### ⚠️ Dependency Notice
+To run evaluation, you **must install specific versions** of `datasets` and `lm-eval` due to dependency constraints:
+
+```bash
+pip install datasets==3.6.0 lm-eval==0.4.9.1
+```
+- lm-eval==0.4.9.1 requires datasets>=2.16.0,<4.0.
+- However, the latest datasets (≥4.0.0) is incompatible.
+- Therefore, you need to downgrade datasets to 3.6.0, which satisfies lm-eval's requirements and ensures stable evaluation.
+If you skip this step, evaluation scripts may still run but can break unexpectedly due to mismatched APIs.
+
+### Example Command
 ```bash
 # Example: Humaneval_instruct
 accelerate launch --num_processes=1 eval/eval_llada_instruct.py \

@@ -16,14 +16,16 @@ def fix_random_seed(seed: int = 42):
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--learning_rate", type=float, default=5e-5)
-    parser.add_argument("--batch_size", type=int, default=8)
+    parser.add_argument("--batch_size", type=int, default=1)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--mode", choices=["data"], default="data")
     parser.add_argument("--save_interval", type=int, default=1)
     parser.add_argument("--model_type", type=str, default="llada_base")
     parser.add_argument("--method", type=str, default="sft")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--pad_num", type=int, default=0)  # if cycle == 0 -> Just EOT / cycle == 2 -> "EOT + Pad0 + Pad1"
+    parser.add_argument(
+        "--pad_num", type=int, default=0
+    )  # if cycle == 0 -> Just EOT / cycle == 2 -> "EOT + Pad0 + Pad1"
     parser.add_argument("--lora_rank", type=int, default=32)
     parser.add_argument("--lora_alpha", type=int, default=64)
     parser.add_argument(
@@ -65,6 +67,6 @@ def main(args):
 if __name__ == "__main__":
     args = parse_args()
     args.model_name = model_name_from_model_type(args.model_type)
-    fix_random_seed(args.seed) 
+    fix_random_seed(args.seed)
 
     main(args)
