@@ -1,4 +1,4 @@
-# 🌈 Rainbow Padding: Official PyTorch Implementation
+# 🌈 Rainbow Padding: Mitigating Early Termination in Instruction-Tuned Diffusion LLMs
 
 Official PyTorch implementation of **Rainbow Padding**,  a simple yet powerful strategy that resolves `<eos>` overflow in diffusion language models (dLLMs).  
 
