@@ -14,7 +14,7 @@ If you have any questions, please contact the authors.
 <div align="center">
   <h3>Rainbow Padding</h3>
   <video
-    src="https://github.com/quasar529/rainbow-padding/raw/main/images/rainbow.mp4"
+    src="https://github.com/quasar529/rainbow-padding/blob/main/images/rainbow.mp4"
     width="600"
     autoplay
     muted
@@ -26,7 +26,7 @@ If you have any questions, please contact the authors.
 <div align="center">
   <h3>LLaDA Instruct</h3>
   <video
-    src="https://github.com/quasar529/rainbow-padding/raw/main/images/llada.mp4"
+    src="https://github.com/quasar529/rainbow-padding/blob/main/images/llada.mp4"
     width="600"
     autoplay
     muted
