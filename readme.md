@@ -11,6 +11,23 @@ If you have any questions, please contact the authors.
 
 ## Demo
 
+<style>
+/* 재생바(controls) 숨기기 및 여백 정리 */
+video::-webkit-media-controls {
+  display: none !important;
+}
+video::-moz-media-controls {
+  display: none !important;
+}
+video::-ms-media-controls {
+  display: none !important;
+}
+video {
+  outline: none;
+  border: none;
+}
+</style>
+
 <div align="center">
   <h3>Rainbow Padding</h3>
   <video
@@ -34,6 +51,7 @@ If you have any questions, please contact the authors.
     playsinline
   ></video>
 </div>
+
 
 ---
 
