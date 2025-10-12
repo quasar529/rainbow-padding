@@ -13,12 +13,12 @@ If you have any questions, please contact the authors.
 
 <div align="center">
   <h3>Rainbow Padding</h3>
-  <img src="./images/rainbow.gif" alt="Rainbow Padding Demo" width="600">
+  <video src="./images/rainbow.mp4" autoplay loop muted playsinline></video>
 </div>
 
 <div align="center">
   <h3>LLaDA Instruct</h3>
-  <img src="./images/llada.gif" alt="LLaDA Instruct Demo" width="600">
+  <video src="./images/llada.mp4" autoplay loop muted playsinline></video>
 </div>
 
 ---
