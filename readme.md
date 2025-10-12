@@ -13,27 +13,14 @@ If you have any questions, please contact the authors.
 
 <div align="center">
   <h3>Rainbow Padding</h3>
-  <video
-    src="https://github.com/user-attachments/assets/20c0f81d-c6ce-4a4b-8732-97d0f6b0385e"
-    width="600"
-    autoplay
-    muted
-    loop
-    playsinline
-  ></video>
+  <img src="./images/rainbow_1080.gif" alt="Rainbow Padding Demo" width="600">
 </div>
 
 <div align="center">
   <h3>LLaDA Instruct</h3>
-  <video
-    src="https://github.com/user-attachments/assets/b9c6db5d-c629-4dad-b06f-7a2f09402f0a"
-    width="600"
-    autoplay
-    muted
-    loop
-    playsinline
-  ></video>
+  <img src="./images/llada_1080.gif" alt="LLaDA Instruct Demo" width="600">
 </div>
+
 
 ---
 
