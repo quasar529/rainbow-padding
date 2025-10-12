@@ -13,12 +13,26 @@ If you have any questions, please contact the authors.
 
 <div align="center">
   <h3>Rainbow Padding</h3>
-  <video src="./images/rainbow.mp4" autoplay loop muted playsinline></video>
+  <video
+    src="https://github.com/quasar529/rainbow-padding/raw/main/images/rainbow.mp4"
+    width="600"
+    autoplay
+    muted
+    loop
+    playsinline
+  ></video>
 </div>
 
 <div align="center">
   <h3>LLaDA Instruct</h3>
-  <video src="./images/llada.mp4" autoplay loop muted playsinline></video>
+  <video
+    src="https://github.com/quasar529/rainbow-padding/raw/main/images/llada.mp4"
+    width="600"
+    autoplay
+    muted
+    loop
+    playsinline
+  ></video>
 </div>
 
 ---
